@@ -23,7 +23,7 @@ while True:
 
    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-   faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5)
+   faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=7)
 
    for (x, y, w, h) in faces:
       cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
@@ -32,16 +32,18 @@ while True:
       roi_color = frame[y : y + h, x : x + w]
 
       # detect eyes inside face region
-      eyes = eye_cascade.detectMultiScale(roi_gray, scaleFactor=1.1, minNeighbors=5)
+      eyes = eye_cascade.detectMultiScale(roi_gray, scaleFactor=1.1, minNeighbors=6)
       if len(eyes) > 0:
          cv2.putText(frame, "Eyes detected", (x, y - 30), cv2.FONT_HERSHEY_COMPLEX, 0.6, (0, 255, 0), 2)
+      else:
+         cv2.putText(frame, "Eyes not detected", (x, y - 10), cv2.FONT_HERSHEY_COMPLEX, 0.6, (0, 0, 255), 2)
 
       # detect smile inside face region (parameters tuned to reduce false positives)
-      smiles = smile_cascade.detectMultiScale(roi_gray, scaleFactor=1.7, minNeighbors=22)
+      smiles = smile_cascade.detectMultiScale(roi_gray, scaleFactor=1.7, minNeighbors=31)
       if len(smiles) > 0:
          cv2.putText(frame, "you are smiling", (x, y - 10), cv2.FONT_HERSHEY_COMPLEX, 0.6, (0, 255, 0), 2)
       else:   
-         cv2.putText(frame, "you arenot smiling", (x, y - 10), cv2.FONT_HERSHEY_COMPLEX, 0.6, (0, 255, 0), 2)
+         cv2.putText(frame, "you arenot smiling", (x, y - 10), cv2.FONT_HERSHEY_COMPLEX, 0.6, (0, 0, 255), 2)
 
    cv2.imshow("smart face detection", frame)
 

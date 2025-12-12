@@ -1,12 +1,12 @@
 import cv2
 
-cap = cv2.VideoCapture(0)
+cap=cv2.VideoCapture(0)
 if not cap.isOpened():
     print("Could not open camera")
     raise SystemExit(1)
 
 while True:
-    ret, frame = cap.read()
+    ret,frame=cap.read()
     if not ret:
         print("Could not read frame")
         break
